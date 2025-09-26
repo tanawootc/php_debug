@@ -1,0 +1,130 @@
+1. ติดตั้ง Extension ที่จำเป็น
+เปิด VS Code แล้วไปที่ Extensions (Ctrl+Shift+X)
+
+ค้นหาและติดตั้ง: PHP Debug โดย Felix Becker
+
+-----------
+
+
+2. ตรวจสอบว่าเครื่องมี Xdebug
+รันคำสั่งนี้ใน terminal หรือ shell:
+
+bash
+php -v
+ถ้าเห็น with Xdebug แสดงว่าติดตั้งแล้ว
+
+***
+PHP 8.0.30 (cli) (built: Sep  1 2023 14:15:38) ( ZTS Visual C++ 2019 x64 )
+Copyright (c) The PHP Group
+Zend Engine v4.0.30, Copyright (c) Zend Technologies
+***
+
+ถ้ายังไม่มี ให้ติดตั้ง Xdebug:
+
+สำหรับ Windows: ใช้ Xdebug Wizard โดย copy ผลจาก phpinfo() ไปวาง
+
+สำหรับ Linux/macOS:
+
+bash
+pecl install xdebug
+
+
+------------
+
+3. ตั้งค่า php.ini
+เพิ่มหรือแก้ไขบรรทัดเหล่านี้ใน php.ini:
+
+ini
+zend_extension="path/to/xdebug.so" ; หรือ .dll สำหรับ Windows
+xdebug.mode=debug
+xdebug.start_with_request=yes
+xdebug.client_port=9003
+xdebug.client_host=127.0.0.1
+💡 ถ้าใช้ IIS หรือ Apache บน Windows Server: อย่าลืม restart service หลังแก้ php.ini
+
+----------
+
+4. สร้างไฟล์ launch.json
+ใน VS Code:
+
+ไปที่เมนู Run and Debug (Ctrl+Shift+D)
+
+คลิก “create a launch.json file”
+
+เลือก “PHP”
+
+ตัวอย่าง config:
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Listen for Xdebug",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "pathMappings": {
+        "G:/project/php_debug": "${workspaceFolder}"
+      }
+    }
+  ]
+}
+
+ถ้าใช้ shell บนมือถือ (เช่น a-Shell หรือ iSH): ให้รัน PHP 
+ด้วย php -S localhost:8000 แล้วเปิด browser ไปที่ localhost:8000
+
+-----------
+
+✅ ทดสอบการ Debug
+เปิดไฟล์ .php ที่ต้องการ
+
+ตั้ง breakpoint โดยคลิกที่ด้านซ้ายของบรรทัด
+
+กด F5 เพื่อเริ่ม debug
+
+เปิด browser ไปยัง URL ที่รัน PHP (เช่น http://localhost/index.php)
+
+VS Code จะหยุดที่ breakpoint และแสดงค่าตัวแปร
+
+
+----
+✅ วิธีติดตั้ง Xdebug ตามระบบปฏิบัติการ
+
+Windows:
+
+ใช้ Xdebug Wizard เพื่อแนะนำไฟล์ที่เหมาะกับ PHP เวอร์ชันของคุณ
+https://xdebug.org/wizard
+
+
+
+Instructions
+Download php_xdebug-3.4.5-8.0-ts-vs16-x86_64.dll
+Move the downloaded file to H:\xampp\php\ext, and rename it to php_xdebug.dll
+Update H:\xampp\php\php.ini and add the line:
+zend_extension = xdebug
+Restart PHP's built-in HTTP server (php -S)
+
+
+การตั้งค่าใน php.ini
+
+zend_extension=xdebug
+xdebug.mode=debug
+xdebug.start_with_request=yes
+xdebug.client_port=9003
+xdebug.client_host=127.0.0.1
+
+
+--------
+Ubuntu (Ondřej Surý's PPA):
+sudo apt-get install php7.4-xdebug, or
+sudo apt-get install php8.0-xdebug, or
+sudo apt-get install php8.1-xdebug
+
+
+Installing on Windows #
+https://xdebug.org/download
+
+
+การ Debug JavaScript
+- เปิด DevTools ใน browser (F12)
+- ไปที่แท็บ Console และ Source

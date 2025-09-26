@@ -7,7 +7,7 @@
       "request": "launch",
       "port": 9003,
       "pathMappings": {
-        "G:/project/php_debug": "${workspaceFolder}"
+        "${workspaceFolder}": "${workspaceFolder}"
       }
     }
   ]
